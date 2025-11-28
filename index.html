@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nitesh Sawardekar - Computer Engineer specializing in Cybersecurity, Ethical Hacking, and Frontend Development. Portfolio showcasing penetration testing projects, web applications, and blockchain expertise.">
+    <meta name="keywords" content="Cybersecurity, Ethical Hacking, Web Penetration Testing, Frontend Developer, VAPT, Penetration Testing Tools, Nessus, Burp Suite, Metasploit, React, JavaScript, Blockchain, Smart Contracts, Security Research, Network Security">
+    <meta name="author" content="Nitesh Sawardekar (Dead Coder)">
+    <meta name="theme-color" content="#0f1419">
+    <meta property="og:title" content="Dead Coder - Cybersecurity & Frontend Developer">
+    <meta property="og:description" content="Computer Engineer specializing in penetration testing, vulnerability assessment, and secure web development.">
+    <meta property="og:image" content="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/1d185a3a-c2f6-42da-86f3-6ecf17671702">
+    <title>Dead Coder - Cybersecurity Engineer & Frontend Developer | Penetration Testing Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f1419;
+            --bg-secondary: #1a202c;
+            --bg-tertiary: #2d3748;
+            --text-primary: #f8f9fa;
+            --text-secondary: #e2e8f0;
+            --text-muted: #a0aec0;
+            
+            --accent-teal: #06b6d4;
+            --accent-teal-dark: #0891b2;
+            --accent-purple: #7c3aed;
+            --accent-purple-dark: #6d28d9;
+            --accent-pink: #ec4899;
+            --accent-gold: #f59e0b;
+            --accent-green: #14b8a6;
+            
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+            
+            --transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3 { font-family: 'Poppins', 'Outfit', sans-serif; font-weight: 700; }
+        h1 { font-size: 3.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+        h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        code { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+        /* ===== HEADER/NAV ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 20, 25, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(6, 182, 212, 0.1);
+            padding: 1.5rem 2rem;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { gap: 1rem; font-size: 0.9rem; }
+            h1 { font-size: 2rem; }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-green));
+            top: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            bottom: 10%;
+            right: 5%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(50px) translateX(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple), var(--text-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 0.8s ease-out;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: slideInLeft 0.8s ease-out 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+            color: var(--bg-primary);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(6, 182, 212, 0.6), 0 0 80px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-teal);
+            border: 2px solid var(--accent-teal);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(6, 182, 212, 0.1);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .hero-image {
+            animation: slideInRight 0.8s ease-out 0.3s both;
+        }
+
+        .profile-frame {
+            width: 350px;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+            padding: 3px;
+            position: relative;
+        }
+
+        .profile-frame::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+            z-index: 1;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(-100%, -100%) rotate(45deg); }
+            100% { transform: translate(100%, 100%) rotate(45deg); }
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 17px;
+            display: block;
+            position: relative;
+            z-index: 0;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .stat-box:hover {
+            border-color: var(--accent-teal);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(124, 58, 237, 0.15));
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 20px;
+            border: 2px solid var(--accent-purple);
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.3);
+            transition: var(--transition);
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 0 60px rgba(124, 58, 237, 0.5);
+        }
+
+        /* ===== SKILLS SECTION ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(124, 58, 237, 0.05));
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent-teal);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+        }
+
+        .skill-category h3 {
+            color: var(--accent-teal);
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(124, 58, 237, 0.15));
+            border: 1px solid var(--accent-teal);
+            color: var(--accent-teal);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-teal);
+            color: var(--bg-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(124, 58, 237, 0.05));
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-purple);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(124, 58, 237, 0.15));
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(124, 58, 237, 0.4);
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-title {
+            color: var(--accent-pink);
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            flex: 1;
+            line-height: 1.8;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: auto;
+        }
+
+        .tech-badge {
+            background: rgba(6, 182, 212, 0.15);
+            border: 1px solid var(--accent-teal);
+            color: var(--accent-teal);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .tech-badge:hover {
+            background: var(--accent-teal);
+            color: var(--bg-primary);
+        }
+
+        /* ===== EXPERIENCE SECTION ===== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-teal), var(--accent-purple));
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .timeline-left {
+            width: calc(50% - 2rem);
+            margin-right: auto;
+            text-align: right;
+            padding-right: 2rem;
+        }
+
+        .timeline-right {
+            width: calc(50% - 2rem);
+            margin-left: auto;
+            padding-left: 2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            box-shadow: 0 0 0 4px var(--bg-primary), 0 0 20px rgba(6, 182, 212, 0.4);
+        }
+
+        .timeline-content {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(124, 58, 237, 0.05));
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .timeline-year {
+            font-size: 0.9rem;
+            color: var(--accent-teal);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== BLOG SECTION ===== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(124, 58, 237, 0.05));
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            border-color: var(--accent-teal);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(6, 182, 212, 0.3);
+        }
+
+        .blog-header {
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+            padding: 1.5rem;
+            color: var(--bg-primary);
+        }
+
+        .blog-category {
+            display: inline-block;
+            background: rgba(248, 249, 250, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .blog-excerpt {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-top: 1rem;
+            border-top: 1px solid rgba(6, 182, 212, 0.1);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(180deg, var(--bg-secondary), var(--bg-primary));
+            border-top: 1px solid rgba(6, 182, 212, 0.1);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+            border: 2px solid var(--accent-teal);
+            border-radius: 50%;
+            text-decoration: none;
+            color: var(--accent-teal);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+            border-color: var(--accent-purple);
+            color: var(--bg-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-credit {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-credit a {
+            color: var(--accent-teal);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-credit a:hover {
+            color: var(--accent-purple);
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .profile-frame {
+                width: 250px;
+                height: 350px;
+                margin: 0 auto;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-left,
+            .timeline-right {
+                width: calc(100% - 60px);
+                margin-left: auto;
+                margin-right: 0;
+                text-align: left;
+                padding-left: 2rem;
+                padding-right: 0;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER/NAV ===== -->
+    <header>
+        <nav>
+            <div class="logo">DEAD CODER</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Crafting Digital Weapons</h1>
+                <p>Computer Engineer | Cybersecurity Specialist | Ethical Hacker<br>Penetration Testing Expert | Secure Web Developer</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">View My Work</button>
+                    <a href="https://github.com/DeadCoder-N" target="_blank" class="btn btn-secondary">GitHub</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-frame">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/1d185a3a-c2f6-42da-86f3-6ecf17671702" alt="Nitesh Sawardekar - Dead Coder">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about" id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I'm a Computer Engineering graduate from <strong>SSJCET, Asangaon</strong> with a specialized focus on <strong>Cybersecurity, Ethical Hacking, and Web Development</strong>. With hands-on experience in penetration testing, vulnerability assessment, and secure application development, I combine theoretical knowledge with practical expertise.</p>
+                
+                <p>My journey includes internships at <strong>Acmegrade</strong> (Cybersecurity Analyst) and <strong>Zetpeak</strong> (Cybersecurity Researcher), where I performed network penetration testing, MITM attacks, vulnerability scanning using industry tools like <strong>Nessus, Burp Suite, Metasploit, and Wireshark</strong>.</p>
+
+                <p>Passionate about <strong>ethical hacking, VAPT (Vulnerability Assessment and Penetration Testing), and secure coding practices</strong>. Proficient in building secure web applications with <strong>React, Next.js, JavaScript, and blockchain technologies</strong>.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Years of Experience</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Security Certifications</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">Expert</div>
+                        <div class="stat-label">Cybersecurity Tools</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/b4e2261a-a116-494b-a7b4-f4accd6b8392" alt="Nitesh Sawardekar">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section class="skills" id="skills">
+        <h2>Skills & Arsenal</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>🎯 Cybersecurity Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Nessus</span>
+                    <span class="skill-tag">Burp Suite</span>
+                    <span class="skill-tag">Metasploit</span>
+                    <span class="skill-tag">Wireshark</span>
+                    <span class="skill-tag">Acunetix</span>
+                    <span class="skill-tag">SQLMap</span>
+                    <span class="skill-tag">John the Ripper</span>
+                    <span class="skill-tag">FTK Imager</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>💻 Frontend Development</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">HTML5 & CSS3</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">Responsive Design</span>
+                    <span class="skill-tag">Webflow</span>
+                    <span class="skill-tag">Web Animation</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>🔗 Blockchain & Web3</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Solidity</span>
+                    <span class="skill-tag">Smart Contracts</span>
+                    <span class="skill-tag">Web3.js</span>
+                    <span class="skill-tag">DeFi Protocols</span>
+                    <span class="skill-tag">Ethereum</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>🛡️ Security & Networking</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Penetration Testing</span>
+                    <span class="skill-tag">Network Security</span>
+                    <span class="skill-tag">OWASP Top 10</span>
+                    <span class="skill-tag">Digital Forensics</span>
+                    <span class="skill-tag">Cryptography</span>
+                    <span class="skill-tag">Linux Security</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>⚙️ Other Tools & OS</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">Windows</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">MS Office</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">C++</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>🧠 Soft Skills</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Critical Thinking</span>
+                    <span class="skill-tag">Problem Solving</span>
+                    <span class="skill-tag">Team Collaboration</span>
+                    <span class="skill-tag">Research</span>
+                    <span class="skill-tag">Adaptability</span>
+                    <span class="skill-tag">Time Management</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE SECTION ===== -->
+    <section class="experience" id="experience">
+        <h2>Professional Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item timeline-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Oct 2023 - Dec 2023</div>
+                    <div class="timeline-title">Cybersecurity Analyst Intern</div>
+                    <p><strong>Acmegrade</strong></p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Performed network scanning, MITM attacks, and web penetration testing. Conducted vulnerability assessments and documented findings using industry-standard tools.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item timeline-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Jul 2023 - Oct 2023</div>
+                    <div class="timeline-title">Cybersecurity Research Intern</div>
+                    <p><strong>Zetpeak</strong></p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Gained expertise in cyber forensics, threat intelligence, and vulnerability research. Contributed to actionable threat intelligence reports and enhanced security measures.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item timeline-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2020 - 2024</div>
+                    <div class="timeline-title">B.E. Computer Engineering</div>
+                    <p><strong>SSJCET, Asangaon</strong></p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">CGPA: 6.6 | Specialized in Cybersecurity and Web Development | Academic and practical project experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section class="projects" id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3 class="project-title">🔗 Blockchain Voting System</h3>
+                <p class="project-description">Decentralized voting application using Solidity, Web3, and Smart Contracts. Built with focus on secure architecture and blockchain principles for transparent, tamper-proof voting.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Solidity</span>
+                    <span class="tech-badge">Web3</span>
+                    <span class="tech-badge">Smart Contracts</span>
+                    <span class="tech-badge">Security</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3 class="project-title">📊 Algorithm Visualizer</h3>
+                <p class="project-description">React-based interactive tool to visualize sorting and graph algorithms. Features responsive UI and real-time visualization of complex algorithms.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Data Structures</span>
+                    <span class="tech-badge">UI/UX</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3 class="project-title">🔐 Encryption & Decryption System</h3>
+                <p class="project-description">Secure API integrations using JavaScript and cryptography. Emphasized strong encryption, authentication, and authorization protocols.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Cryptography</span>
+                    <span class="tech-badge">Secure API</span>
+                    <span class="tech-badge">Authentication</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3 class="project-title">🛡️ Vulnerability Assessment Tool</h3>
+                <p class="project-description">Web application security testing using Nessus and Acunetix. Documented threats and suggested mitigation strategies for enterprise systems.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Nessus</span>
+                    <span class="tech-badge">Acunetix</span>
+                    <span class="tech-badge">VAPT</span>
+                    <span class="tech-badge">Security</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG SECTION ===== -->
+    <section class="blog" id="blog">
+        <h2>Security Blog & Articles</h2>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-header">
+                    <span class="blog-category">SECURITY</span>
+                    <h3 class="blog-title">OWASP Top 10: Essential Knowledge</h3>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-excerpt">Comprehensive guide to the top 10 web application security vulnerabilities. Learn how to identify and prevent them in your applications.</p>
+                    <div class="blog-meta">
+                        <span>Nov 20, 2025</span>
+                        <span>8 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-header">
+                    <span class="blog-category">HACKING</span>
+                    <h3 class="blog-title">Ethical Hacking: Recon to Exploitation</h3>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-excerpt">Understanding the phases of professional security testing. How ethical hackers think and operate in real-world scenarios.</p>
+                    <div class="blog-meta">
+                        <span>Nov 15, 2025</span>
+                        <span>12 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-header">
+                    <span class="blog-category">HEALTHCARE</span>
+                    <h3 class="blog-title">Healthcare Data Security & HIPAA</h3>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-excerpt">Best practices for protecting sensitive healthcare information. Building compliant, secure web applications for medical institutions.</p>
+                    <div class="blog-meta">
+                        <span>Nov 10, 2025</span>
+                        <span>10 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-header">
+                    <span class="blog-category">SECURITY</span>
+                    <h3 class="blog-title">Zero Trust Architecture Guide</h3>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-excerpt">Why zero trust is becoming the industry standard. Implementation strategies for modern application security frameworks.</p>
+                    <div class="blog-meta">
+                        <span>Nov 5, 2025</span>
+                        <span>9 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-header">
+                    <span class="blog-category">SECURITY</span>
+                    <h3 class="blog-title">SQL Injection: Detection & Prevention</h3>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-excerpt">Common SQL injection techniques attackers use. Bulletproof defense strategies and secure coding practices.</p>
+                    <div class="blog-meta">
+                        <span>Oct 30, 2025</span>
+                        <span>7 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-header">
+                    <span class="blog-category">DEVELOPMENT</span>
+                    <h3 class="blog-title">Building Secure APIs: JWT & OAuth2</h3>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-excerpt">Production-ready API security. Authentication, authorization, and best practices for enterprise APIs.</p>
+                    <div class="blog-meta">
+                        <span>Oct 25, 2025</span>
+                        <span>11 min read</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2 class="footer-title">Let's Build Something Secure</h2>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem;">Ready to collaborate on your next cybersecurity or web development project?</p>
+            
+            <div class="social-links">
+                <a href="https://github.com/DeadCoder-N" target="_blank" class="social-link" title="GitHub">⚙️</a>
+                <a href="https://www.instagram.com/he.con_nitesh/" target="_blank" class="social-link" title="Instagram">📷</a>
+                <a href="https://www.linkedin.com/in/nitesh-sawardekar-39708a310" target="_blank" class="social-link" title="LinkedIn">💼</a>
+                <a href="mailto:niteshsawardekar972@gmail.com" class="social-link" title="Email">✉️</a>
+            </div>
+
+            <div class="footer-text">
+                <p>📍 Kalyan, Maharashtra, India</p>
+                <p>📧 niteshsawardekar972@gmail.com | 📱 +91 8454806491</p>
+            </div>
+
+            <div class="footer-credit">
+                © Dead Coder 2025 | <a href="https://github.com/DeadCoder-N" target="_blank">Built by Dead Coder on GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .project-card, .blog-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        const animateCounters = (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.animated) {
+                    const target = entry.target.querySelector('.stat-number');
+                    if (target && target.textContent.includes('+')) {
+                        // Skip animated numbers
+                    }
+                    entry.target.animated = true;
+                }
+            });
+        };
+
+        const counterObserver = new IntersectionObserver(animateCounters, { threshold: 0.5 });
+        document.querySelectorAll('.stat-box').forEach(box => counterObserver.observe(box));
+    </script>
+</body>
+</html>
